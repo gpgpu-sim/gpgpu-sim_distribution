@@ -273,8 +273,11 @@ class ptx_version {
         m_texmode_unified = true;
       else if (!strcmp(ext, "map_f64_to_f32"))
         m_map_f64_to_f32 = true;
-      else
+      else {
+        fprintf(stderr, "GPGPU-Sim PTX: ERROR ** invalid target extension: %s\n",
+                ext);
         abort();
+      }
     }
   }
 

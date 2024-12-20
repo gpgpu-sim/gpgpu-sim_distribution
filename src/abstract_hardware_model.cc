@@ -437,12 +437,18 @@ void warp_inst_t::generate_mem_accesses() {
           memory_coalescing_arch_atomic(is_write, access_type);
         else
           memory_coalescing_arch(is_write, access_type);
-      } else
+      } else {
+        fprintf(stderr, "GPGPU-Sim PTX: Error: Incoherent coalescing "
+                        "architecture version\n");
         abort();
+      }
+
+        
 
       break;
 
     default:
+      fprintf(stderr, "GPGPU-Sim PTX: Error: Invalid memory access space\n");
       abort();
   }
 

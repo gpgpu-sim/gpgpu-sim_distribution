@@ -225,6 +225,7 @@ bool stream_operation::do_operation(gpgpu_sim *gpu) {
       }
       break;
     default:
+      fprintf(stderr, "stream_operation::do_operation: invalid operation\n");
       abort();
   }
   m_done = true;

@@ -137,12 +137,14 @@ unsigned thread_group_offset(int thread, unsigned wmma_type,
               offset += 33;
             break;
           default:
+            fprintf(stderr, "wrong thread index\n");
             abort();
         }
       }
       break;
 
     default:
+      fprintf(stderr, "wrong wmma type\n");
       abort();
   }
   offset = (offset / 16) * stride + offset % 16;
@@ -1189,6 +1191,7 @@ void atom_callback(const inst_t *inst, ptx_thread_info *thread) {
       effective_address = generic_to_shared(smid, effective_address);
       space = shared_space;
     } else {
+      fprintf(stderr, "Invalid address space for atomic operation\n");
       abort();
     }
   }
@@ -1199,8 +1202,11 @@ void atom_callback(const inst_t *inst, ptx_thread_info *thread) {
     mem = thread->get_global_memory();
   else if (space == shared_space)
     mem = thread->m_shared_mem;
-  else
+  else {
+    fprintf(stderr, "Invalid address space for atomic operation\n");
     abort();
+  }
+    
 
   // Copy value pointed to in operand 'a' into register 'd'
   // (i.e. copy src1_data to dst)
@@ -1495,6 +1501,7 @@ void atom_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
       effective_address_final = generic_to_shared(smid, effective_address);
       space = shared_space;
     } else {
+      fprintf(stderr, "Invalid address space for atomic operation\n");
       abort();
     }
   } else {
@@ -1572,6 +1579,7 @@ void bar_impl(const ptx_instruction *pIin, ptx_thread_info *thread) {
             thread->or_reduction(ctaid, op1_data.u32, op3_data.u32);
             break;
           default:
+            fprintf(stderr, "Execution error: invalid reduction operation\n");
             abort();
             break;
         }
@@ -1597,6 +1605,7 @@ void bar_impl(const ptx_instruction *pIin, ptx_thread_info *thread) {
             thread->or_reduction(ctaid, op1_data.u32, op2_data.u32);
             break;
           default:
+            fprintf(stderr, "Execution error: invalid reduction operation\n");
             abort();
             break;
         }
@@ -1604,6 +1613,7 @@ void bar_impl(const ptx_instruction *pIin, ptx_thread_info *thread) {
       break;
     }
     default:
+      fprintf(stderr, "Execution error: invalid barrier operation\n");
       abort();
       break;
   }
@@ -1740,6 +1750,7 @@ void bfind_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
       a = src1_data.u64;
       break;
     default:
+      fprintf(stderr, "Execution error: type mismatch with instruction\n");
       assert(false);
       abort();
   }
@@ -3126,6 +3137,7 @@ void cvta_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
         to_addr_hw = generic_to_global(from_addr_hw);
         break;
       default:
+        fprintf(stderr, "Unknown space type\n");
         abort();
     }
   } else {
@@ -3142,6 +3154,7 @@ void cvta_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
         to_addr_hw = global_to_generic(from_addr_hw);
         break;
       default:
+        fprintf(stderr, "Unknown space type\n");
         abort();
     }
   }
@@ -3278,6 +3291,7 @@ void isspacep_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
     case global_space:
       t = isspace_global(addr);
     default:
+      fprintf(stderr, "Unknown space type\n");
       abort();
   }
 
@@ -3357,15 +3371,18 @@ void decode_space(memory_space_t &space, ptx_thread_info *thread,
             addr = generic_to_shared(smid, addr);
             break;
           default:
+            fprintf(stderr, "Unknown space type\n");
             abort();
         }
       } else {
+        fprintf(stderr, "Generic space not supported in PTX version 1.x\n");
         abort();
       }
       break;
     case param_space_unclassified:
     case undefined_space:
     default:
+      fprintf(stderr, "Unknown space type\n");
       abort();
   }
 }
@@ -6479,6 +6496,7 @@ void vote_impl(const ptx_instruction *pI, ptx_thread_info *thread) {
           pred_value = (or_all ^ and_all);
           break;
         default:
+          fprintf(stderr, "Invalid vote mode\n");
           abort();
       }
       ptx_reg_t data;

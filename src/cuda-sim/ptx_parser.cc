@@ -498,6 +498,7 @@ void ptx_recognizer::add_identifier(const char *identifier, int array_dim,
     case param_space_kernel:
       break;
     default:
+      fprintf(stderr, "Unknown memory space type\n");
       abort();
       break;
   }

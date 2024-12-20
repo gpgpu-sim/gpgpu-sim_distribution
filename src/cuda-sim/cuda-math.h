@@ -284,6 +284,7 @@ int float2int(float a, enum cudaRoundMode mode) {
       tmp = ceilf(a);
       break;
     default:
+      fprintf(stderr, "Invalid rounding mode for float2int\n");
       abort();
   }
   return tmp;
@@ -310,6 +311,7 @@ unsigned int float2uint(float a, enum cudaRoundMode mode) {
       tmp = ceilf(a);
       break;
     default:
+      fprintf(stderr, "Invalid rounding mode for float2uint\n");
       abort();
   }
   return tmp;

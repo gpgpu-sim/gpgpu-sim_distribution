@@ -737,6 +737,7 @@ void ptx_instruction::set_bar_type() {
         }
         break;
       default:
+        fprintf(stderr, "Unknown barrier type\n");
         abort();
     }
   } else if (m_opcode == SST_OP) {
@@ -2357,6 +2358,7 @@ void cuda_sim::gpgpu_ptx_sim_memcpy_symbol(const char *hostVar, const void *src,
       mem_name = "global";
       break;
     default:
+      fprintf(stderr, "Unknown memory space\n");
       abort();
   }
   printf(

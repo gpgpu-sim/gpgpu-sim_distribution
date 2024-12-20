@@ -229,6 +229,7 @@ struct _cl_platform_id g_gpgpu_sim_platform_id;
 
 void gpgpusim_exit()
 {
+   fprintf(stderr, "GPGPU-Sim OpenCL API: terminating simulation...\n");
    abort();
 }
 

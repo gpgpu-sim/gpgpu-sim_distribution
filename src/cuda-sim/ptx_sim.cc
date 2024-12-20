@@ -86,6 +86,8 @@ void ptx_cta_info::check_cta_thread_status_and_reset() {
     fail = true;
   }
   if (fail) {
+    fprintf(stdout, "Execution error: Some threads still running in CTA during "
+                    "CTA reallocation! (1)\n");
     abort();
   }
 
@@ -110,6 +112,8 @@ void ptx_cta_info::check_cta_thread_status_and_reset() {
     }
   }
   if (fail2) {
+    fprintf(stdout, "Execution error: Some threads still running in CTA during "
+                    "CTA reallocation! (2)\n");
     abort();
   }
   m_threads_in_cta.clear();
@@ -202,6 +206,7 @@ unsigned ptx_thread_info::get_builtin(int builtin_id, unsigned dim_mod) {
     case CLOCK_REG:
       return (unsigned)(m_gpu->gpu_sim_cycle + m_gpu->gpu_tot_sim_cycle);
     case CLOCK64_REG:
+      fprintf(stderr, "GPGPU-Sim PTX: Error: clock64() not implemented\n");
       abort();  // change return value to unsigned long long?
                 // GPGPUSim clock is 4 times slower - multiply by 4
       return (m_gpu->gpu_sim_cycle + m_gpu->gpu_tot_sim_cycle) * 4;
@@ -215,6 +220,7 @@ unsigned ptx_thread_info::get_builtin(int builtin_id, unsigned dim_mod) {
       if (dim_mod == 0) return m_ctaid.x;
       if (dim_mod == 1) return m_ctaid.y;
       if (dim_mod == 2) return m_ctaid.z;
+      fprintf(stderr, "GPGPU-Sim PTX: Error: CTAID register out of bounds\n");
       abort();
       break;
     case ENVREG_REG: {
@@ -271,6 +277,7 @@ unsigned ptx_thread_info::get_builtin(int builtin_id, unsigned dim_mod) {
       if (dim_mod == 0) return m_nctaid.x;
       if (dim_mod == 1) return m_nctaid.y;
       if (dim_mod == 2) return m_nctaid.z;
+      fprintf(stderr, "GPGPU-Sim PTX: Error: NCTAID register out of bounds\n");
       abort();
       break;
     case NTID_REG:
@@ -278,6 +285,7 @@ unsigned ptx_thread_info::get_builtin(int builtin_id, unsigned dim_mod) {
       if (dim_mod == 0) return m_ntid.x;
       if (dim_mod == 1) return m_ntid.y;
       if (dim_mod == 2) return m_ntid.z;
+      fprintf(stderr, "GPGPU-Sim PTX: Error: NTID register out of bounds\n");
       abort();
       break;
     case NWARPID_REG:
@@ -294,6 +302,7 @@ unsigned ptx_thread_info::get_builtin(int builtin_id, unsigned dim_mod) {
       if (dim_mod == 0) return m_tid.x;
       if (dim_mod == 1) return m_tid.y;
       if (dim_mod == 2) return m_tid.z;
+      fprintf(stderr, "GPGPU-Sim PTX: Error: TID register out of bounds\n");
       abort();
       break;
     case WARPSZ_REG:
