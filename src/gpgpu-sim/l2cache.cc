@@ -531,10 +531,15 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
                               events);
         bool write_sent = was_write_sent(events);
         bool read_sent = was_read_sent(events);
-        MEM_SUBPART_DPRINTF("Probing L2 cache Address=%llx, status=%u\n",
-                            mf->get_addr(), status);
+        
 
         if (status == HIT) {
+          if (mf->is_write())
+            MEM_SUBPART_DPRINTF("Store Request to L2 Address=%llx, status=%u\n",
+              mf->get_addr(), status);
+          else
+            MEM_SUBPART_DPRINTF("Load Request to L2 Address=%llx, status=%u\n",
+              mf->get_addr(), status);
           if (!write_sent) {
             // L2 cache replies
             assert(!read_sent);
@@ -553,6 +558,12 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
             m_icnt_L2_queue->pop();
           }
         } else if (status != RESERVATION_FAIL) {
+          if (mf->is_write())
+            MEM_SUBPART_DPRINTF("Store Request to L2 Address=%llx, status=%u\n",
+              mf->get_addr(), status);
+          else
+            MEM_SUBPART_DPRINTF("Load Request to L2 Address=%llx, status=%u\n",
+              mf->get_addr(), status);
           if (mf->is_write() &&
               (m_config->m_L2_config.m_write_alloc_policy == FETCH_ON_WRITE ||
                m_config->m_L2_config.m_write_alloc_policy ==
