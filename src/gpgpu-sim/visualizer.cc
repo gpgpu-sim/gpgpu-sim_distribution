@@ -168,6 +168,7 @@ class my_time_vector {
           ld_time_map[uid][slot] - ld_time_map[uid][IN_ICNT_TO_MEM];
       assert(our_latency == latency);
     } else if (slot < NUM_MEM_REQ_STAT) {
+      fprintf(stderr, "uid %u slot %u\n", uid, slot);
       abort();
     }
   }
@@ -177,6 +178,7 @@ class my_time_vector {
           st_time_map[uid][slot] - st_time_map[uid][IN_ICNT_TO_MEM];
       assert(our_latency == latency);
     } else {
+      fprintf(stderr, "uid %u slot %u\n", uid, slot);
       abort();
     }
   }
@@ -374,6 +376,7 @@ void time_vector_update(unsigned int uid, int slot, long int cycle, int type) {
   } else if ((type == WRITE_REQUEST) || (type == WRITE_ACK)) {
     g_my_time_vector->update_st(uid, slot, cycle);
   } else {
+    fprintf(stderr, "type %d\n", type);
     abort();
   }
 }
@@ -385,6 +388,7 @@ void check_time_vector_update(unsigned int uid, int slot, long int latency,
   } else if ((type == WRITE_REQUEST) || (type == WRITE_ACK)) {
     g_my_time_vector->check_st_update(uid, slot, latency);
   } else {
+    fprintf(stderr, "type %d\n", type);
     abort();
   }
 }

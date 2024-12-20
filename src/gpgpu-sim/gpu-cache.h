@@ -47,12 +47,12 @@
 enum cache_block_state { INVALID = 0, RESERVED, VALID, MODIFIED };
 
 enum cache_request_status {
-  HIT = 0,
-  HIT_RESERVED,
-  MISS,
-  RESERVATION_FAIL,
-  SECTOR_MISS,
-  MSHR_HIT,
+  HIT = 0, // cache hit
+  HIT_RESERVED, // reserve cache line for atomic access
+  MISS, // cache miss processed by MSHR
+  RESERVATION_FAIL, // cache miss not processed by MSHR
+  SECTOR_MISS, // sector of cache line missing in cache
+  MSHR_HIT, // cache miss already in the queue of MSHR
   NUM_CACHE_REQUEST_STATUS
 };
 
@@ -66,9 +66,13 @@ enum cache_reservation_fail_reason {
 };
 
 enum cache_event_type {
+  // Modified cache line is written back to lower level cache
   WRITE_BACK_REQUEST_SENT,
+  // Read data from lower level cache upon cache miss
   READ_REQUEST_SENT,
+  // Data need to be written to lower level cache
   WRITE_REQUEST_SENT,
+  // Allocate space in cache for a new cache line upon cache miss on write operation
   WRITE_ALLOCATE_SENT
 };
 
@@ -78,6 +82,22 @@ enum cache_gpu_level {
   OTHER_GPU_CACHE,
   NUM_CACHE_GPU_LEVELS
 };
+
+// struct cache_enum_strings {
+//   static const char *cache_request_status_str = {
+//       "HIT",         "HIT_RESERVED", "MISS", "RESERVATION_FAIL",
+//       "SECTOR_MISS", "MSHR_HIT",    "NUM_CACHE_REQUEST_STATUS"};
+//   static const char *cache_block_state_str = {"INVALID", "RESERVED", "VALID",
+//                                               "MODIFIED"};
+//   static const char *cache_reservation_fail_reason_str = {
+//       "LINE_ALLOC_FAIL", "MISS_QUEUE_FULL", "MSHR_ENRTY_FAIL",
+//       "MSHR_MERGE_ENRTY_FAIL", "MSHR_RW_PENDING", "NUM_CACHE_RESERVATION_FAIL_STATUS"};
+//   static const char *cache_event_type_str = {"WRITE_BACK_REQUEST_SENT",
+//                                              "READ_REQUEST_SENT",
+//                                              "WRITE_REQUEST_SENT",
+//                                              "WRITE_ALLOCATE_SENT"};
+//   static const char *cache_gpu_level_str = {"L1_GPU_CACHE", "L2_GPU_CACHE", "OTHER_GPU_CACHE", "NUM_CACHE_GPU_LEVELS"};
+// };
 
 struct evicted_block_info {
   new_addr_type m_block_addr;
@@ -514,19 +534,31 @@ struct sector_cache_block : public cache_block_t {
 enum replacement_policy_t { LRU, FIFO };
 
 enum write_policy_t {
+  // cache does not handle write operations
   READ_ONLY,
+  // modified cache line is only updated in the cache
   WRITE_BACK,
+  // write operations update to both the cache line and the lower level cache
   WRITE_THROUGH,
+  // write operations cause the cache line to be invalidated
   WRITE_EVICT,
+  // locacl write back and global write through
   LOCAL_WB_GLOBAL_WT
 };
 
-enum allocation_policy_t { ON_MISS, ON_FILL, STREAMING };
+enum allocation_policy_t { 
+  ON_MISS, // allocate new cache line on cache miss
+  ON_FILL, // allocate new cache line on cache fill
+  STREAMING // bypasses and high eviction rates for streaming data patterns
+};
 
 enum write_allocate_policy_t {
   NO_WRITE_ALLOCATE,
   WRITE_ALLOCATE,
+  // Fetch entire cache line on write miss
   FETCH_ON_WRITE,
+  // Do not fetch entire cache line on write miss
+  // Only fetch the sector that is being written to
   LAZY_FETCH_ON_READ
 };
 

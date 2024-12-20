@@ -325,10 +325,11 @@ enum cache_request_status tag_array::probe(new_addr_type addr, unsigned &idx,
     idx = invalid_line;
   } else if (valid_line != (unsigned)-1) {
     idx = valid_line;
-  } else
+  } else {
+    fprintf(stderr, "Error: tag array full but no invalid line to replace\n");
     abort();  // if an unreserved block exists, it is either invalid or
               // replaceable
-
+  }
   return MISS;
 }
 
@@ -1256,8 +1257,10 @@ void baseline_cache::fill(mem_fetch *mf, unsigned time) {
     m_tag_array->fill(e->second.m_cache_index, time, mf);
   else if (m_config.m_alloc_policy == ON_FILL) {
     m_tag_array->fill(e->second.m_block_addr, time, mf, mf->is_write());
-  } else
+  } else {
+    fprintf(stderr, "Unknown cache allocation policy\n");
     abort();
+  }
   bool has_atomic = false;
   m_mshrs.mark_ready(e->second.m_block_addr, has_atomic);
   if (has_atomic) {

@@ -49,6 +49,7 @@
 // #include "../cuda-sim/ptx.tab.h"
 
 #include "../abstract_hardware_model.h"
+#include "../trace.h"
 #include "delayqueue.h"
 #include "dram.h"
 #include "gpu-cache.h"
@@ -719,8 +720,10 @@ class opndcoll_rfu_t {  // operand collector based register file unit
         return m_warp->warp_id();
       else if (m_cu)
         return m_cu->get_warp_id();
-      else
+      else {
+        fprintf(stderr, "Error: Invalid op_t\n");
         abort();
+      }
     }
     unsigned get_sid() const { return m_shced_id; }
     unsigned get_active_count() const {
@@ -728,24 +731,30 @@ class opndcoll_rfu_t {  // operand collector based register file unit
         return m_warp->active_count();
       else if (m_cu)
         return m_cu->get_active_count();
-      else
+      else {
+        fprintf(stderr, "Error: Invalid op_t\n");
         abort();
+      }
     }
     const active_mask_t &get_active_mask() {
       if (m_warp)
         return m_warp->get_active_mask();
       else if (m_cu)
         return m_cu->get_active_mask();
-      else
+      else {
+        fprintf(stderr, "Error: Invalid op_t\n");
         abort();
+      }
     }
     unsigned get_sp_op() const {
       if (m_warp)
         return m_warp->sp_op;
       else if (m_cu)
         return m_cu->get_sp_op();
-      else
+      else {
+        fprintf(stderr, "Error: Invalid op_t\n");
         abort();
+      }
     }
     unsigned get_oc_id() const { return m_cu->get_id(); }
     unsigned get_bank() const { return m_bank; }

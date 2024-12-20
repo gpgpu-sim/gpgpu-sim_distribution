@@ -48,6 +48,7 @@ class partition_mf_allocator : public mem_fetch_allocator {
   virtual mem_fetch *alloc(const class warp_inst_t &inst,
                            const mem_access_t &access,
                            unsigned long long cycle) const {
+    fprintf(stderr, "Error: partition_mf_allocator::alloc() is not supported\n");
     abort();
     return NULL;
   }

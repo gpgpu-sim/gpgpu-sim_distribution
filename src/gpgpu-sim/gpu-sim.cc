@@ -1678,6 +1678,7 @@ void shader_core_ctx::mem_instruction_stats(const warp_inst_t &inst) {
         m_stats->gpgpu_n_load_insn += active_count;
       break;
     default:
+      fprintf(stderr, "Unknown address space\n");
       abort();
   }
 }
