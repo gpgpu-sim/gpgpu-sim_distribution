@@ -512,6 +512,14 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
         bool write_sent = was_write_sent(events);
         bool read_sent = was_read_sent(events);
         
+        // // Check for writeback events
+        // cache_event wb_event;
+        // if (was_writeback_sent(events, wb_event)) {
+        //   MEM_SUBPART_DPRINTF("L2_CACHE_EVICT: SubPartition=%u Addr=0x%llx Size=%u\n",
+        //          m_id, 
+        //          wb_event.m_evicted_block.m_block_addr,
+        //          wb_event.m_evicted_block.m_modified_size);
+        // }
 
         if (status == HIT) {
           if (mf->is_write())
