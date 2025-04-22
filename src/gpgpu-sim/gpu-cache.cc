@@ -348,19 +348,21 @@ enum cache_request_status tag_array::access(new_addr_type addr, unsigned time,
                            m_lines[idx]->get_dirty_sector_mask());
           m_dirty--;
 
-        //   // Print eviction information
-        //   // Get current cycle
-        //   auto current_cycle = gpgpu_ctx->the_gpgpusim->g_the_gpu->gpu_tot_sim_cycle + gpgpu_ctx->the_gpgpusim->g_the_gpu->gpu_sim_cycle;
-        //   printf("GPGPU-Sim Cycle %llu: Evicting cache block, Type=%s, "
-        //          "Core=%d, BlockAddr=0x%llx, Size=%u\n",
-        //          current_cycle,
-        //          m_type_id == 0 ? "L1D" :
-        //              m_type_id == 1 ? "L1C" :
-        //              m_type_id == 2 ? "L1T" :
-        //              m_type_id == 3 ? "L2" : "Unknown",
-        //          m_core_id,
-        //          m_lines[idx]->m_block_addr,
-        //          m_lines[idx]->get_modified_size());
+          //   // Print eviction information
+          //   // Get current cycle
+          //   auto current_cycle =
+          //   gpgpu_ctx->the_gpgpusim->g_the_gpu->gpu_tot_sim_cycle +
+          //   gpgpu_ctx->the_gpgpusim->g_the_gpu->gpu_sim_cycle;
+          //   printf("GPGPU-Sim Cycle %llu: Evicting cache block, Type=%s, "
+          //          "Core=%d, BlockAddr=0x%llx, Size=%u\n",
+          //          current_cycle,
+          //          m_type_id == 0 ? "L1D" :
+          //              m_type_id == 1 ? "L1C" :
+          //              m_type_id == 2 ? "L1T" :
+          //              m_type_id == 3 ? "L2" : "Unknown",
+          //          m_core_id,
+          //          m_lines[idx]->m_block_addr,
+          //          m_lines[idx]->get_modified_size());
         }
         m_lines[idx]->allocate(m_config.tag(addr), m_config.block_addr(addr),
                                time, mf->get_access_sector_mask());
@@ -1347,10 +1349,8 @@ void baseline_cache::send_read_request(new_addr_type addr,
 
   // Add this at the end of the function to capture any writeback events
   if (wb) {
-    printf("CACHE_WB: Type=%s Addr=0x%llx Size=%u\n", 
-           m_name.c_str(), 
-           e.m_block_addr, 
-           e.m_modified_size);
+    printf("CACHE_WB: Type=%s Addr=0x%llx Size=%u\n", m_name.c_str(),
+           e.m_block_addr, e.m_modified_size);
   }
 }
 
@@ -1594,8 +1594,10 @@ enum cache_request_status data_cache::wr_miss_wa_naive(
       wb->set_partition(mf->get_tlx_addr().sub_partition);
 
       // Print L1 cache eviction and writeback event details
-      printf("CACHE_EVICT_WB: Cache=%s Addr=0x%llx Size=%u Cause=WRITE_MISS_ALLOC\n", 
-             m_name.c_str(), evicted.m_block_addr, evicted.m_modified_size);
+      printf(
+          "CACHE_EVICT_WB: Cache=%s Addr=0x%llx Size=%u "
+          "Cause=WRITE_MISS_ALLOC\n",
+          m_name.c_str(), evicted.m_block_addr, evicted.m_modified_size);
 
       send_write_request(wb, cache_event(WRITE_BACK_REQUEST_SENT, evicted),
                          time, events);
@@ -1653,8 +1655,10 @@ enum cache_request_status data_cache::wr_miss_wa_fetch_on_write(
         wb->set_partition(mf->get_tlx_addr().sub_partition);
 
         // Print L1 cache eviction and writeback event details
-        printf("CACHE_EVICT_WB: Cache=%s Addr=0x%llx Size=%u Cause=WRITE_MISS_FETCH\n", 
-               m_name.c_str(), evicted.m_block_addr, evicted.m_modified_size);
+        printf(
+            "CACHE_EVICT_WB: Cache=%s Addr=0x%llx Size=%u "
+            "Cause=WRITE_MISS_FETCH\n",
+            m_name.c_str(), evicted.m_block_addr, evicted.m_modified_size);
 
         send_write_request(wb, cache_event(WRITE_BACK_REQUEST_SENT, evicted),
                            time, events);
@@ -1735,8 +1739,10 @@ enum cache_request_status data_cache::wr_miss_wa_fetch_on_write(
         wb->set_partition(mf->get_tlx_addr().sub_partition);
 
         // Print L1 cache eviction and writeback event details
-        printf("CACHE_EVICT_WB: Cache=%s Addr=0x%llx Size=%u Cause=WRITE_MISS_FETCH\n", 
-               m_name.c_str(), evicted.m_block_addr, evicted.m_modified_size);
+        printf(
+            "CACHE_EVICT_WB: Cache=%s Addr=0x%llx Size=%u "
+            "Cause=WRITE_MISS_FETCH\n",
+            m_name.c_str(), evicted.m_block_addr, evicted.m_modified_size);
 
         send_write_request(wb, cache_event(WRITE_BACK_REQUEST_SENT, evicted),
                            time, events);
@@ -1892,7 +1898,7 @@ enum cache_request_status data_cache::rd_miss_base(
       wb->set_partition(mf->get_tlx_addr().sub_partition);
 
       // Print L1 cache eviction and writeback event details
-      printf("CACHE_EVICT_WB: Cache=%s Addr=0x%llx Size=%u Cause=READ_MISS\n", 
+      printf("CACHE_EVICT_WB: Cache=%s Addr=0x%llx Size=%u Cause=READ_MISS\n",
              m_name.c_str(), evicted.m_block_addr, evicted.m_modified_size);
 
       send_write_request(wb, WRITE_BACK_REQUEST_SENT, time, events);

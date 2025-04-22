@@ -1206,7 +1206,6 @@ void atom_callback(const inst_t *inst, ptx_thread_info *thread) {
     fprintf(stderr, "Invalid address space for atomic operation\n");
     abort();
   }
-    
 
   // Copy value pointed to in operand 'a' into register 'd'
   // (i.e. copy src1_data to dst)

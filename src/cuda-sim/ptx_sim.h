@@ -274,8 +274,8 @@ class ptx_version {
       else if (!strcmp(ext, "map_f64_to_f32"))
         m_map_f64_to_f32 = true;
       else {
-        fprintf(stderr, "GPGPU-Sim PTX: ERROR ** invalid target extension: %s\n",
-                ext);
+        fprintf(stderr,
+                "GPGPU-Sim PTX: ERROR ** invalid target extension: %s\n", ext);
         abort();
       }
     }
@@ -343,7 +343,9 @@ class ptx_thread_info {
   dim3 get_ctaid() const { return m_ctaid; }
   dim3 get_tid() const { return m_tid; }
   dim3 get_ntid() const { return m_ntid; }
-  class gpgpu_sim *get_gpu() { return (gpgpu_sim *)m_gpu; }
+  class gpgpu_sim *get_gpu() {
+    return (gpgpu_sim *)m_gpu;
+  }
   unsigned get_hw_tid() const { return m_hw_tid; }
   unsigned get_hw_ctaid() const { return m_hw_ctaid; }
   unsigned get_hw_wid() const { return m_hw_wid; }

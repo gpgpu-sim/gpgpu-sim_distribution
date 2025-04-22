@@ -86,8 +86,9 @@ void ptx_cta_info::check_cta_thread_status_and_reset() {
     fail = true;
   }
   if (fail) {
-    fprintf(stdout, "Execution error: Some threads still running in CTA during "
-                    "CTA reallocation! (1)\n");
+    fprintf(stdout,
+            "Execution error: Some threads still running in CTA during "
+            "CTA reallocation! (1)\n");
     abort();
   }
 
@@ -112,8 +113,9 @@ void ptx_cta_info::check_cta_thread_status_and_reset() {
     }
   }
   if (fail2) {
-    fprintf(stdout, "Execution error: Some threads still running in CTA during "
-                    "CTA reallocation! (2)\n");
+    fprintf(stdout,
+            "Execution error: Some threads still running in CTA during "
+            "CTA reallocation! (2)\n");
     abort();
   }
   m_threads_in_cta.clear();

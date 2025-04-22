@@ -27,12 +27,12 @@
 enum cache_block_state { INVALID = 0, RESERVED, VALID, MODIFIED };
 
 enum cache_request_status {
-  HIT = 0, // cache hit
-  HIT_RESERVED, // reserve cache line for atomic access
-  MISS, // cache miss processed by MSHR
-  RESERVATION_FAIL, // cache miss not processed by MSHR
-  SECTOR_MISS, // sector of cache line missing in cache
-  MSHR_HIT, // cache miss already in the queue of MSHR
+  HIT = 0,           // cache hit
+  HIT_RESERVED,      // reserve cache line for atomic access
+  MISS,              // cache miss processed by MSHR
+  RESERVATION_FAIL,  // cache miss not processed by MSHR
+  SECTOR_MISS,       // sector of cache line missing in cache
+  MSHR_HIT,          // cache miss already in the queue of MSHR
   NUM_CACHE_REQUEST_STATUS
 };
 
@@ -52,7 +52,8 @@ enum cache_event_type {
   READ_REQUEST_SENT,
   // Data need to be written to lower level cache
   WRITE_REQUEST_SENT,
-  // Allocate space in cache for a new cache line upon cache miss on write operation
+  // Allocate space in cache for a new cache line upon cache miss on write
+  // operation
   WRITE_ALLOCATE_SENT
 };
 
@@ -71,12 +72,14 @@ enum cache_gpu_level {
 //                                               "MODIFIED"};
 //   static const char *cache_reservation_fail_reason_str = {
 //       "LINE_ALLOC_FAIL", "MISS_QUEUE_FULL", "MSHR_ENRTY_FAIL",
-//       "MSHR_MERGE_ENRTY_FAIL", "MSHR_RW_PENDING", "NUM_CACHE_RESERVATION_FAIL_STATUS"};
+//       "MSHR_MERGE_ENRTY_FAIL", "MSHR_RW_PENDING",
+//       "NUM_CACHE_RESERVATION_FAIL_STATUS"};
 //   static const char *cache_event_type_str = {"WRITE_BACK_REQUEST_SENT",
 //                                              "READ_REQUEST_SENT",
 //                                              "WRITE_REQUEST_SENT",
 //                                              "WRITE_ALLOCATE_SENT"};
-//   static const char *cache_gpu_level_str = {"L1_GPU_CACHE", "L2_GPU_CACHE", "OTHER_GPU_CACHE", "NUM_CACHE_GPU_LEVELS"};
+//   static const char *cache_gpu_level_str = {"L1_GPU_CACHE", "L2_GPU_CACHE",
+//   "OTHER_GPU_CACHE", "NUM_CACHE_GPU_LEVELS"};
 // };
 
 struct evicted_block_info {
@@ -526,10 +529,10 @@ enum write_policy_t {
   LOCAL_WB_GLOBAL_WT
 };
 
-enum allocation_policy_t { 
-  ON_MISS, // allocate new cache line on cache miss
-  ON_FILL, // allocate new cache line on cache fill
-  STREAMING // bypasses and high eviction rates for streaming data patterns
+enum allocation_policy_t {
+  ON_MISS,   // allocate new cache line on cache miss
+  ON_FILL,   // allocate new cache line on cache fill
+  STREAMING  // bypasses and high eviction rates for streaming data patterns
 };
 
 enum write_allocate_policy_t {
