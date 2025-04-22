@@ -1,4 +1,9 @@
 LOG:
+Current version vs 4.2.1
+- Added support for SM90_H100.
+- Supporting generating memory access traces for L1 and L2 data caches
+- Reinforced support for CUDA 11.8. Somehow CUDA 12.0 is not supported.
+
 Version 4.2.0 vs 4.1.0 
 - Added AccelWattch power model v1.0 which replaces GPUWattch. 
 - Added AccelWattch XML configuration files for SM7_QV100, SM7_TITANV, SM75_RTX2060_S, SM6_TITANX. Note that all these AccelWattch XML configuration files are tuned only for SM7_QV100. 
